@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { connection } from "next/server";
 import { fetchFilteredInvoices, fetchTotalPages } from "@/app/data";
 import { formatCurrency, formatDate } from "@/app/lib/format";
@@ -80,8 +81,18 @@ function Skeleton() {
 export default function Page({ searchParams }: { searchParams: SearchParams }) {
   return (
     <>
-      <h1 className="text-2xl font-bold">Invoices</h1>
-      <p className="mb-6 text-slate-500">Tìm kiếm và duyệt hóa đơn</p>
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold">Invoices</h1>
+          <p className="text-slate-500">Tìm kiếm và duyệt hóa đơn</p>
+        </div>
+        <Link
+          href="/dashboard/invoices/create"
+          className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-700"
+        >
+          + Tạo hóa đơn
+        </Link>
+      </div>
       <Suspense>
         <Search />
       </Suspense>
