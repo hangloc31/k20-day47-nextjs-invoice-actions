@@ -32,5 +32,13 @@ export async function fetchTotalPages(search: string) {
 }
 
 export async function fetchCustomers() {
-  return sql`SELECT name FROM customers ORDER BY id;`;
+  return sql`SELECT id, name FROM customers ORDER BY id;`;
+}
+
+export async function fetchInvoiceById(id: string) {
+  return sql`
+    SELECT invoices.id, invoices.customer_id, invoices.amount, invoices.status,
+           invoices.date::text AS date
+    FROM invoices
+    WHERE invoices.id = ${id}::uuid;`;
 }
