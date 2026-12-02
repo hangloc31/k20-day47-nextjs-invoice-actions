@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { sql } from "@/app/lib/db";
 
 const limit = 5;
@@ -36,6 +37,8 @@ export async function fetchCustomers() {
 }
 
 export async function fetchInvoiceById(id: string) {
+  // invoices.id là UUID (khác với customers.id là INTEGER).
+  if (!z.uuid().safeParse(id).success) return [];
   return sql`
     SELECT invoices.id, invoices.customer_id, invoices.amount, invoices.status,
            invoices.date::text AS date

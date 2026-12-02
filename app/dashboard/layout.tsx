@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import NavLinks from "./nav-links";
 
 export default function DashboardLayout({
@@ -14,7 +15,9 @@ export default function DashboardLayout({
           </span>
           <span className="font-semibold">K20 Dashboard</span>
         </div>
-        <NavLinks />
+        <Suspense fallback={<p className="px-2 text-sm text-slate-500">Đang tải…</p>}>
+          <NavLinks />
+        </Suspense>
       </aside>
       <main className="min-w-0 flex-1 p-4 md:p-8">
         <div className="mx-auto max-w-5xl">{children}</div>

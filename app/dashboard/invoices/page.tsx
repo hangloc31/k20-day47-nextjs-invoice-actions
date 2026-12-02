@@ -42,6 +42,7 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
               <th className="px-4 py-3 text-right font-medium">Số tiền</th>
               <th className="px-4 py-3 font-medium">Trạng thái</th>
               <th className="px-4 py-3 font-medium">Ngày</th>
+              <th className="px-4 py-3 font-medium">Hành động</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
@@ -57,6 +58,14 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
                 </td>
                 <td className="px-4 py-3 text-slate-600">
                   {formatDate(i.date)}
+                </td>
+                <td className="px-4 py-3">
+                  <Link
+                    className="text-sm font-medium text-slate-700 underline"
+                    href={`/dashboard/invoices/${i.id}/edit`}
+                  >
+                    Sửa
+                  </Link>
                 </td>
               </tr>
             ))}
