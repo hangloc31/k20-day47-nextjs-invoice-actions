@@ -4,9 +4,7 @@ Tiếp nối project buổi 46: dashboard đọc hóa đơn/khách hàng từ Ne
 
 ## Bản deploy Vercel
 
-**URL deploy:** `https://<ten-project>.vercel.app`
-
-> Thay `<ten-project>` bằng URL thật sau khi import repo vào Vercel và deploy thành công, rồi commit lại README.
+**URL deploy:** https://k20-day47-nextjs-invoice-actions-k8.vercel.app/
 
 ## Cài đặt và chạy lại ứng dụng
 
