@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
+import { deleteInvoice } from "@/app/actions";
 import { fetchFilteredInvoices, fetchTotalPages } from "@/app/data";
 import { formatCurrency, formatDate } from "@/app/lib/format";
 import StatusBadge from "../status-badge";
@@ -60,12 +61,22 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
                   {formatDate(i.date)}
                 </td>
                 <td className="px-4 py-3">
-                  <Link
-                    className="text-sm font-medium text-slate-700 underline"
-                    href={`/dashboard/invoices/${i.id}/edit`}
-                  >
-                    Sửa
-                  </Link>
+                  <div className="flex items-center gap-4">
+                    <Link
+                      className="text-sm font-medium text-slate-700 underline"
+                      href={`/dashboard/invoices/${i.id}/edit`}
+                    >
+                      Sửa
+                    </Link>
+                    <form action={deleteInvoice.bind(null, String(i.id))}>
+                      <button
+                        type="submit"
+                        className="text-sm font-medium text-red-600 underline"
+                      >
+                        Xóa
+                      </button>
+                    </form>
+                  </div>
                 </td>
               </tr>
             ))}
